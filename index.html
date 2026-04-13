@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invito al Battesimo</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.8), rgba(255,255,255,0) 35%),
+        linear-gradient(180deg, #dff4ff 0%, #bfe7fa 45%, #eaf8ff 100%);
+      overflow-y: auto;
+    }
+
+    .scene {
+      position: relative;
+      width: min(92vw, 760px);
+      margin: 0 auto;
+      min-height: calc(100vh - 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .busta-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 520px;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .scene.open {
+      display: block;
+      min-height: auto;
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+
+    .scene.open .busta-wrap {
+      display: none;
+    }
+
+    .busta {
+      position: relative;
+      width: min(88vw, 520px);
+      height: 330px;
+      background: #f4e7d2;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(44, 97, 130, 0.18);
+      animation: vibra 1.2s ease-in-out infinite;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.55);
+    }
+
+    .busta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0) 45%);
+      pointer-events: none;
+    }
+
+    .patta-alta {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 55%;
+      background: #efdec3;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .patta-bassa {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 68%;
+      background: #edd9bc;
+      clip-path: polygon(0 100%, 0 0, 50% 56%, 100% 0, 100% 100%);
+    }
+
+    .sigillo {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #67c6e8 0%, #2d9fc9 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 10px 22px rgba(45, 159, 201, 0.35);
+      border: 4px solid rgba(255,255,255,0.75);
+    }
+
+    .scritta-busta {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.88);
+      color: #2c6b89;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 18px;
+      text-align: center;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(44, 97, 130, 0.12);
+    }
+
+    .invito {
+      display: none;
+      width: 100%;
+    }
+
+    .scene.open .invito {
+      display: block;
+    }
+
+    .card {
+      position: relative;
+      width: min(92vw, 720px);
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 28px;
+      padding: 42px 34px 30px;
+      text-align: center;
+      box-shadow: 0 22px 46px rgba(44, 97, 130, 0.16);
+      border: 2px solid rgba(255,255,255,0.7);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(103,198,232,0.18), transparent 18%),
+        radial-gradient(circle at 90% 12%, rgba(148,220,242,0.24), transparent 20%),
+        linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .onde {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 80px;
+  overflow: hidden;
+}
+
+.onde::before,
+.onde::after {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+}
+
+/* ONDA 1 */
+.onde::before {
+  background-image: radial-gradient(circle at 50% 120%, #67c6e8 40%, transparent 41%);
+  opacity: 0.8;
+  animation: onda1 6s linear infinite;
+}
+
+/* ONDA 2 (più lenta e sopra) */
+.onde::after {
+  background-image: radial-gradient(circle at 50% 120%, #2d9fc9 40%, transparent 41%);
+  opacity: 0.5;
+  animation: onda2 10s linear infinite;
+}
+
+/* ANIMAZIONI */
+@keyframes onda1 {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes onda2 {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+    .conchiglia {
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+
+    .mini {
+      font-size: 16px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #4d9fc4;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 52px;
+      color: #2b6380;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nome {
+      margin: 18px 0 20px;
+      font-size: 42px;
+      color: #55afd3;
+      font-weight: bold;
+      position: relative;
+      z-index: 1;
+    }
+
+    .frase {
+      font-size: 24px;
+      line-height: 1.6;
+      color: #386b84;
+      margin: 0 auto 24px;
+      max-width: 560px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .box-dettagli {
+      position: relative;
+      z-index: 1;
+      margin: 0 auto;
+      max-width: 540px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: inset 0 0 0 1px rgba(103,198,232,0.18);
+    }
+
+    .dettaglio {
+      font-size: 24px;
+      color: #315f74;
+      margin: 12px 0;
+    }
+
+    .dettaglio strong {
+      color: #2a8fba;
+    }
+
+    .bottone-mappa {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #67c6e8 0%, #2d9fc9 100%);
+      color: white;
+      font-size: 18px;
+      box-shadow: 0 10px 22px rgba(45, 159, 201, 0.28);
+      position: relative;
+      z-index: 1;
+    }
+
+    .firma {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+      margin-bottom: 100px;
+      font-size: 24px;
+      color: #3d7994;
+      font-style: italic;
+    }
+
+    @keyframes vibra {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-1deg) scale(1.01); }
+      40% { transform: rotate(1deg) scale(1.01); }
+      60% { transform: rotate(-0.8deg) scale(1.005); }
+      80% { transform: rotate(0.8deg) scale(1.005); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    @media (max-width: 700px) {
+      .scene,
+      .busta-wrap {
+        min-height: 460px;
+      }
+
+      .busta {
+        height: 290px;
+      }
+
+      .scritta-busta {
+        white-space: normal;
+        width: calc(100% - 40px);
+        font-size: 16px;
+      }
+
+      .card {
+        padding: 34px 20px 26px;
+        border-radius: 24px;
+      }
+
+      h1 { font-size: 36px; }
+      .nome { font-size: 30px; }
+      .frase, .dettaglio, .firma { font-size: 20px; }
+      .mini { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="busta-wrap">
+      <div class="busta" onclick="apriInvito()">
+        <div class="patta-alta"></div>
+        <div class="patta-bassa"></div>
+        <div class="sigillo">🐚</div>
+        <div class="scritta-busta">Tocca la busta per aprire l'invito</div>
+      </div>
+    </div>
+
+    <div class="invito">
+      <div class="card">
+        <div class="conchiglia">🐚🌊</div>
+        <div class="mini">Siete invitati</div>
+        <h1>Al CompliBattesimo di</h1>
+        <div class="nome">CESARE MANNUCCI</div>
+
+        <p class="frase">
+          Siamo felici di invitarvi a condividere con noi questo giorno speciale.
+        </p>
+
+        <div class="box-dettagli">
+          <div class="dettaglio"><strong>Data:</strong> 28 Giugno 2026</div>
+          <div class="dettaglio"><strong>Ora:</strong> 10:30</div>
+          <div class="dettaglio"><strong>Luogo:</strong> Chiesa di Santa Maria della Pieve</div>
+          <div class="dettaglio"><strong>A seguire:</strong> pranzo presso Le scuderie Menchetti a Montagnano</div>
+
+        </div>
+	
+        <div class="firma">Vi aspettiamo con affetto</div>
+        <div class="onde"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function apriInvito() {
+      document.getElementById('scene').classList.add('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
